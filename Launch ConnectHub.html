@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Launch ConnectHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .launch-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .launch-btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        .features {
+            margin-top: 30px;
+            text-align: left;
+            max-width: 400px;
+        }
+        .features h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            margin: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .features li:before {
+            content: "✓";
+            color: #FFD700;
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 ConnectHub</h1>
+        <p class="subtitle">Your Social Media Platform</p>
+
+        <button class="launch-btn" onclick="launchApp()">Launch App</button>
+
+        <div class="features">
+            <h3>✨ Features Ready:</h3>
+            <ul>
+                <li>3 Demo Users for Testing</li>
+                <li>Demo Posts & Interactions</li>
+                <li>Friend Requests System</li>
+                <li>Real-time Notifications</li>
+                <li>Profile Management</li>
+                <li>Like, Comment & React</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function launchApp() {
+            // Try to run the VBScript launcher
+            try {
+                var shell = new ActiveXObject("WScript.Shell");
+                shell.Run("Launch ConnectHub.vbs", 0, false);
+                alert("ConnectHub is starting in the background!\n\nOpen http://localhost:3000 in your browser once both servers are ready.");
+            } catch(e) {
+                alert("Please use the 'Launch ConnectHub.vbs' file instead.\n\nThis HTML launcher requires specific browser permissions.");
+            }
+        }
+    </script>
+</body>
+</html>
